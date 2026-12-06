@@ -8,7 +8,7 @@ El sistema permite realizar operaciones CRUD (crear, consultar, actualizar y eli
 
 El proyecto utiliza Docker para crear imágenes y ejecutar cada servicio en contenedores independientes, permitiendo que se comuniquen mediante una red interna.
 
-## 2. Integrantes del equipo de ingeniería
+## 2. Integrantes del equipo 
 
 - Integrante 1: kevin Paul Espinoza Casas
 - Integrante 2: Axel Andre Gomez Guerrero
@@ -137,6 +137,8 @@ El archivo crea la base de datos `biblioteca`, la colección `libros` y registra
 - El principito – Antoine de Saint-Exupéry (1943).
 
 Los datos se conservan mediante un volumen Docker.
+
+El script `init.js` se ejecuta automáticamente únicamente cuando MongoDB inicializa una base de datos nueva con un volumen vacío. Si el volumen ya contiene información, los datos iniciales no se insertan nuevamente.
 
 ## 10. Pruebas de las APIs
 

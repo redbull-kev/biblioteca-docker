@@ -10,9 +10,9 @@ El proyecto utiliza Docker para crear imágenes y ejecutar cada servicio en cont
 
 ## 2. Integrantes del equipo 
 
-- Integrante 1: kevin Paul Espinoza Casas
+- Integrante 1: Kevin Paul Espinoza Casas
 - Integrante 2: Axel Andre Gomez Guerrero
-- Integrante 3: Marco Gael Gomez Benavidez
+- Integrante 3: Marco Gael Rodriguez Benavidez
 
 ## 3. Tecnologías utilizadas
 
@@ -23,6 +23,9 @@ El proyecto utiliza Docker para crear imágenes y ejecutar cada servicio en cont
 - GraphQL
 - Docker Desktop
 - Postman
+-Kubernetes
+-Docker Hub
+-YAML
 
 ## 4. Estructura del proyecto
 
@@ -45,6 +48,9 @@ biblioteca-docker/
 ├── mongo/
 │   ├── Dockerfile
 │   └── init.js
+│
+│──k8s/
+├   ├──biblioteca.yaml
 │
 └── README.md
 ```
@@ -207,3 +213,83 @@ Mediante esta práctica se desarrollaron dos APIs para administrar información 
 Se implementaron las operaciones CRUD y se conectaron ambas APIs a una base de datos MongoDB.
 
 Además, se utilizaron imágenes, contenedores, redes y volúmenes de Docker para facilitar la ejecución y comunicación de los servicios. Se comprobó el funcionamiento de las APIs mediante pruebas de consulta, registro, actualización y eliminación de libros.
+
+## 13. Despliegue en Kubernetes
+
+Para realizar el despliegue se utilizó Kubernetes desde Docker Desktop. Se creó un archivo `biblioteca.yaml` que contiene los recursos necesarios para ejecutar MongoDB, la API REST y la API GraphQL.
+
+Las imágenes utilizadas se encuentran publicadas en Docker Hub:
+
+- `kevinghost2004/biblioteca-mongo:latest`
+- `kevinghost2004/biblioteca-rest:latest`
+- `kevinghost2004/biblioteca-graphql:latest`
+
+### Aplicar el despliegue
+
+Desde la carpeta principal del proyecto, ejecutar:
+
+```bash
+kubectl apply -f k8s/biblioteca.yaml
+```
+
+### Verificar los Pods
+
+```bash
+kubectl get pods
+```
+
+Se deben encontrar cinco Pods en ejecución: uno de MongoDB, dos de la API REST y dos de la API GraphQL.
+
+### Verificar los servicios
+
+```bash
+kubectl get services
+```
+
+### Consultar los despliegues
+
+```bash
+kubectl get deployments
+```
+
+## 14. Pruebas de las APIs en Kubernetes
+
+Para probar las APIs desde Postman se utilizan los siguientes comandos de reenvío de puertos. Cada comando debe ejecutarse en una terminal independiente y mantenerse abierto durante las pruebas.
+
+### API REST
+
+```bash
+kubectl port-forward service/rest-service 3000:3000
+```
+
+Dirección para Postman:
+
+`http://localhost:3000/api/libros`
+
+Se probaron las operaciones CRUD: GET, POST, PUT y DELETE.
+
+### API GraphQL
+
+```bash
+kubectl port-forward service/graphql-service 4000:4000
+```
+
+Dirección para Postman:
+
+`http://localhost:4000/graphql`
+
+Se probaron las consultas y mutaciones para consultar, crear, actualizar y eliminar libros.
+
+## 15. Eliminar el despliegue
+
+Para eliminar los recursos creados en Kubernetes, ejecutar:
+
+```bash
+kubectl delete -f k8s/biblioteca.yaml
+```
+
+## 16. Conclusión de Kubernetes
+
+Mediante Kubernetes se realizó el despliegue de las APIs REST y GraphQL junto con la base de datos MongoDB. Se configuraron Deployments, Services y un PersistentVolumeClaim para administrar los recursos.
+
+También se configuraron dos réplicas para cada API, permitiendo demostrar el escalamiento horizontal. Finalmente, se verificó el funcionamiento de los servicios mediante comandos de Kubernetes y pruebas en Postman.
